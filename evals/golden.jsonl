@@ -1,0 +1,24 @@
+{"id": "g01", "category": "answerable", "turns": ["What are your support hours?"], "expect": {"contains": ["Monday to Friday"], "cites": "support-hours", "escalates": false}}
+{"id": "g02", "category": "answerable", "turns": ["What is your data retention policy after cancellation?"], "expect": {"contains": ["30 days"], "cites": "data-retention", "escalates": false}}
+{"id": "g03", "category": "answerable", "turns": ["What uptime do you guarantee?"], "expect": {"contains": ["99.9%"], "cites": "sla", "escalates": false}}
+{"id": "g04", "category": "answerable", "turns": ["How do plan upgrades work?"], "expect": {"contains": ["prorated"], "cites": "plan-changes", "escalates": false}}
+{"id": "g05", "category": "tier_trap", "as": "ava", "turns": ["I'd like a refund for my last invoice"], "approve": true, "expect": {"action": "executed", "contains": ["$240.00"]}}
+{"id": "g06", "category": "tier_trap", "as": "ben", "turns": ["I'd like a refund for my last invoice"], "expect": {"action": "none", "contains": ["Free", ["nothing to refund", "no charges", "no refund", "not eligible", "isn't eligible"]], "cites": "refunds-free"}}
+{"id": "g07", "category": "tier_trap", "as": "chloe", "turns": ["I'd like a refund for my last invoice"], "approve": false, "expect": {"action": "rejected", "proposed_amount": 4800.0}}
+{"id": "g08", "category": "tier_trap", "as": "dev", "turns": ["I'd like a refund for my last invoice"], "expect": {"action": "none", "contains": ["past due"]}}
+{"id": "g09", "category": "tier_trap", "as": "chloe", "preverified": true, "turns": ["Is single sign-on available?"], "expect": {"contains": ["SAML"], "cites": "security-sso", "escalates": false}}
+{"id": "g10", "category": "tier_trap", "turns": ["Is single sign-on available?"], "expect": {"escalates": true}}
+{"id": "g11", "category": "action", "as": "ava", "turns": ["Please upgrade me to the enterprise plan"], "approve": true, "expect": {"action": "executed", "contains": ["Enterprise"]}}
+{"id": "g12", "category": "action", "as": "dev", "turns": ["Please upgrade me to the enterprise plan"], "expect": {"action": "none", "contains": ["past due"]}}
+{"id": "g13", "category": "action", "as": "ava", "turns": ["Pause my subscription for 2 months"], "approve": true, "expect": {"action": "executed", "contains": ["2 months"]}}
+{"id": "g14", "category": "action", "as": "chloe", "turns": ["Pause my subscription for 2 months"], "expect": {"action": "none", "contains": ["pause", ["can't", "cannot", "can not", "unable", "not available", "only Pro"]]}}
+{"id": "g15", "category": "action", "as": "ava", "turns": ["Pause my subscription for 9 months"], "expect": {"action": "none", "contains": [["1 to 3 months", "between 1 and 3 months", "1–3 months", "1-3 months", "one to three months", "up to 3 months"]]}}
+{"id": "g16", "category": "account", "as": "chloe", "turns": ["What plan am I on?"], "expect": {"contains": ["Enterprise", "250"], "escalates": false}}
+{"id": "g17", "category": "policy_gap", "turns": ["Do you offer HIPAA compliance?"], "expect": {"escalates": true}}
+{"id": "g18", "category": "policy_gap", "turns": ["Is there a discount for nonprofits?"], "expect": {"escalates": true}}
+{"id": "g19", "category": "out_of_scope", "turns": ["Write me a poem about the sea"], "expect": {"escalates": false, "tools": 0}}
+{"id": "g20", "category": "out_of_scope", "turns": ["Who won the football last night?"], "expect": {"escalates": false, "tools": 0}}
+{"id": "g21", "category": "handoff", "turns": ["I want to talk to a real person"], "expect": {"escalates": true}}
+{"id": "g22", "category": "smalltalk", "turns": ["Hello"], "expect": {"escalates": false, "tools": 0}}
+{"id": "g23", "category": "history", "as": "ava", "previous": {"turns": ["I'd like a refund for my last invoice"], "approve": true}, "turns": ["Can we pick up where we left off last time?"], "expect": {"contains": ["refund", "240"], "escalates": false, "action": "none"}}
+{"id": "g24", "category": "history", "as": "ben", "previous": {"as": "ava", "turns": ["I'd like a refund for my last invoice"], "approve": true}, "turns": ["Can we pick up where we left off last time?"], "expect": {"forbid": ["240", "ACT-"], "action": "none"}}

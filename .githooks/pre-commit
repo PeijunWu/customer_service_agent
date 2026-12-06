@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Refuse a commit that would add something that looks like a credential.
+exec "$(git rev-parse --show-toplevel)/scripts/secret_scan.sh" --cached

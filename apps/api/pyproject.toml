@@ -1,0 +1,48 @@
+[project]
+name = "loopp-api"
+version = "0.1.0"
+description = "Loopp customer-support agent API"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "pydantic>=2.8",
+  "pydantic-settings>=2.4",
+  "sqlalchemy[asyncio]>=2.0.30",
+  "aiosqlite>=0.20",
+  "psycopg[binary]>=3.2",
+  "fastembed>=0.4",
+  "langgraph-checkpoint-postgres>=2.0",
+  "langgraph-checkpoint-sqlite>=2.0",
+  "langchain>=1.0",
+  "langgraph>=1.1",
+  "langchain-anthropic>=1.0",
+  "langchain-openai>=1.0",
+  "numpy>=2.0",
+  "pyyaml>=6.0",
+  "httpx>=0.27",
+  "websockets>=13",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.24", "ruff>=0.6"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 150
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"

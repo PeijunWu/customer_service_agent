@@ -1,0 +1,22 @@
+# Prices in USD per million tokens, used for the estimated-cost figure in the inspector.
+# Checked on the date below against the providers' pricing pages:
+#   https://platform.claude.com/docs/en/about-claude/pricing
+#   https://developers.openai.com/api/docs/pricing
+# Standard (non-batch) rates. Claude Haiku 5.5 costs five times more on prompts over 100,000 tokens, which this
+# app never sends.
+as_of: "2026-12-02"
+verified: true
+models:
+  scripted: {input: 0, cached_input: 0, output: 0}
+  scripted-fallback: {input: 0, cached_input: 0, output: 0}
+  claude-sonnet-5-5: {input: 2.0, cached_input: 0.10, cache_write: 2.5, output: 10.0}
+  claude-haiku-5-5: {input: 0.10, cached_input: 0.01, cache_write: 0.125, output: 0.50}
+  gpt-5.6-luna: {input: 0.20, cached_input: 0.02, output: 1.20}
+# Speech, in USD per minute of audio, by engine name. Checked 2026-12-05:
+#   https://deepgram.com/pricing  (Flux English streaming, pay as you go: $0.0077 regular; a promotional $0.0065 was listed)
+#   https://developers.openai.com/api/docs/models/gpt-4o-mini-tts  ($0.60 per million text tokens in, $12 per million audio
+#   tokens out, which OpenAI estimates at about $0.015 per minute of speech)
+# Deepgram is charged for every minute the call is open, speech or silence. The local and simulated engines are free.
+speech:
+  deepgram: {per_minute: 0.0077}
+  openai: {per_minute: 0.015}

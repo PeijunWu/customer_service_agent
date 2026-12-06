@@ -1,0 +1,21 @@
+# Synthetic demo accounts. Verification codes are demo-only and shown in the UI's demo panel.
+- id: cus_1001
+  name: Ava Lindqvist
+  email: ava@northwind.test
+  subscription: {tier: pro, seats: 12, status: active, renews_in_days: 18, last_invoice_amount: 240.00, last_invoice_days_ago: 12}
+  contract: {status: active, term_ends_in_days: 200, sla: "99.5% uptime, next-business-day response"}
+- id: cus_1002
+  name: Ben Okafor
+  email: ben@northwind.test
+  subscription: {tier: free, seats: 1, status: active, renews_in_days: 0, last_invoice_amount: 0.00, last_invoice_days_ago: 0}
+  contract: {status: none, term_ends_in_days: 0, sla: "best effort"}
+- id: cus_1003
+  name: Chloe Tanaka
+  email: chloe@globex.test
+  subscription: {tier: enterprise, seats: 250, status: active, renews_in_days: 95, last_invoice_amount: 4800.00, last_invoice_days_ago: 45}
+  contract: {status: active, term_ends_in_days: 400, sla: "99.9% uptime, 1-hour response, 24/7"}
+- id: cus_1004
+  name: Dev Raman
+  email: dev@initech.test
+  subscription: {tier: pro, seats: 5, status: active, renews_in_days: 3, last_invoice_amount: 100.00, last_invoice_days_ago: 20}
+  contract: {status: past_due, term_ends_in_days: 30, sla: "99.5% uptime, next-business-day response"}
